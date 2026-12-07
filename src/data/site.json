@@ -1,0 +1,31 @@
+{
+  "site_id": "jichangsys-2027-lab",
+  "site_name": "2027机场实验室",
+  "site_tagline": "2027 机场推荐与实测实验室：稳定高速专线机场推荐、三梯队稳健评级、单 GB 性价比精算与客户端分流教程",
+  "domain": "2027jichangsys.top",
+  "base_url": "https://2027jichangsys.top",
+  "language": "zh-CN",
+  "default_year": 2027,
+  "edition_label": "2027 实验室评测版",
+  "data_updated_at": "2027-01-01",
+  "shuffle_seed": 202797,
+  "telegram": {
+    "handle": "@swbl1100",
+    "url": "https://t.me/swbl1100",
+    "label": "Telegram 实验室联络与勘误"
+  },
+  "ui_meta": {
+    "nav_home_label": "站点主页",
+    "nav_ranking_label": "综合榜单",
+    "hero_kicker": "2027 机场推荐与链路实验室",
+    "champion_heading": "#1 实验室综合领跑 · 环球梯",
+    "champion_subheading": "经企业级 IEPL 物理专线底座、轻量化 VLESS 协议与透明月付/年付资费综合实测领跑",
+    "disclosure_title": "评测模型口径与中立披露"
+  },
+  "disclosure": {
+    "neutrality_statement": "2027机场实验室严格依托各服务商公开披露的周期价格、流量配额、IEPL/IPLC 物理专线路由、加密协议栈及连续运营年限进行量化比对，如实呈现各自优势边界与适用人群。",
+    "affiliate_disclosure": "全站官方直达按钮附带合作推广标识参数，通过站内通道注册或续费不会抬高官方原价，相关激励仅用于维持服务器探针与长期实测开销。",
+    "risk_warning": "请严格遵守所在地法律法规合理使用跨境网络工具；初次评测任何线路均建议从最小月付档开启本地晚高峰真连接测试，确认稳定后再行年付或大额采购。",
+    "footer_disclaimer": "2027机场实验室所有数据与周期价格均采集并校对自服务商公开页面，如遇节点策略或资费变动请以服务商实时页面或 Telegram @swbl1100 反馈为准。"
+  }
+}

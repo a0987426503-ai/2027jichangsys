@@ -1,0 +1,68 @@
+---
+import ArticleReaderView from '../../components/ArticleReaderView.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import { getPrimaryOrigin } from '../../lib/apex-origin.ts';
+import {
+  allTwentyFourArticles,
+  combinedGuides,
+  siteConfig,
+} from '../../lib/lab-store.ts';
+import type { LabArticleDoc, SectionAnchor } from '../../types/lab.ts';
+
+export function getStaticPaths() {
+  return combinedGuides.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: LabArticleDoc;
+}
+
+const { doc } = Astro.props;
+const origin = getPrimaryOrigin().replace(/\/$/, '');
+const relatedItems = allTwentyFourArticles
+  .filter((a) => a.doc.slug !== doc.slug && (a.group === 'guide' || a.group === 'tutorial'))
+  .slice(0, 3);
+
+const anchorLinks: SectionAnchor[] = [
+  ...doc.sections.map((s, idx) => ({ id: `sec-${idx + 1}`, label: s.heading.slice(0, 12) })),
+  { id: 'sec-table', label: '对比核查表' },
+  { id: 'sec-faq', label: '常见疑问' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: doc.title,
+    description: doc.summary,
+    datePublished: doc.updated_at,
+    dateModified: doc.updated_at,
+    author: { '@type': 'Organization', name: siteConfig.site_name },
+    mainEntityOfPage: `${origin}/guides/${doc.slug}/`,
+  },
+];
+---
+
+<LabShell
+  title={doc.title}
+  description={doc.summary}
+  canonicalPath={`/guides/${doc.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '测速与选型指南', href: '/guides/' },
+    { label: doc.category },
+  ]}
+  anchorLinks={anchorLinks}
+  schemas={schemas}
+>
+  <ArticleReaderView
+    doc={doc}
+    sectionLabel="测速与选型指南"
+    sectionHref="/guides/"
+    relatedItems={relatedItems}
+  />
+</LabShell>

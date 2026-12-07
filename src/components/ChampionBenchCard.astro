@@ -1,0 +1,121 @@
+---
+import { formatUnitYuan, formatYuan } from '../lib/lab-helpers.ts';
+import type { EvaluatedProvider } from '../types/lab.ts';
+import AffiliateLink from './AffiliateLink.astro';
+
+interface Props {
+  entry: EvaluatedProvider;
+}
+
+const { entry } = Astro.props;
+const p = entry.provider;
+const scores = [
+  { label: '物理专线路由', val: entry.scoreBreakdown.lineScore, color: 'bg-[#0B7A75]' },
+  { label: '协议轻量栈', val: entry.scoreBreakdown.protocolScore, color: 'bg-[#6E1E5B]' },
+  { label: '连续运营沉淀', val: entry.scoreBreakdown.longevityScore, color: 'bg-[#B56A0D]' },
+  { label: '价格透明率', val: entry.scoreBreakdown.transparencyScore, color: 'bg-[#0B7A75]' },
+];
+---
+
+<article class="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E5C4DC] bg-white shadow-sm">
+  <!-- 顶部深绛梅紫主标头 -->
+  <div class="bg-[#6E1E5B] px-5 py-4 text-white">
+    <div class="flex items-center justify-between gap-2">
+      <span class="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#F9EFF6] whitespace-nowrap">
+        #1 实验室年度标杆
+      </span>
+      <span class="rounded-full bg-[#0B7A75] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-white whitespace-nowrap">
+        综合分 {entry.scoreTotal}
+      </span>
+    </div>
+
+    <div class="mt-3 flex items-end justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-extrabold tracking-tight whitespace-nowrap">{p.name}</h2>
+        <p class="mt-0.5 text-xs text-[#E5C4DC] whitespace-nowrap">
+          {entry.lineLabel} · {p.protocols_raw} · {p.launched_year} 年上线
+        </p>
+      </div>
+      <div class="text-right">
+        <div class="text-[11px] text-[#E5C4DC] whitespace-nowrap">入门月付</div>
+        <div class="font-mono text-xl font-extrabold text-white whitespace-nowrap">
+          {formatYuan(entry.entryMonthlyPrice)}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中部指标、四维拆解条与优惠码 -->
+  <div class="flex-1 space-y-4 p-5">
+    <p class="text-xs leading-relaxed text-[#433C54]">
+      {p.highlight_summary}
+    </p>
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <div class="rounded-xl border border-[#A9DFDC] bg-[#E8F6F5] px-3 py-2">
+        <div class="text-[11px] font-semibold text-[#085C58] whitespace-nowrap">年付折合月均</div>
+        <div class="mt-0.5 font-mono text-sm font-extrabold text-[#085C58] whitespace-nowrap">
+          {entry.annualMonthlyEquiv ? `${formatYuan(entry.annualMonthlyEquiv)}/月` : '官网实时'}
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#F3D3A3] bg-[#FEF6E9] px-3 py-2">
+        <div class="text-[11px] font-semibold text-[#965309] whitespace-nowrap">月付最优单价</div>
+        <div class="mt-0.5 font-mono text-sm font-extrabold text-[#965309] whitespace-nowrap">
+          {formatUnitYuan(entry.bestMonthlyUnitCost)}
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-2 rounded-xl border border-[#ECE8F1] bg-[#FAF8FC] p-3.5">
+      <div class="flex items-center justify-between text-[11px] font-bold text-[#69617D]">
+        <span class="whitespace-nowrap">实验室 4 维评分核验</span>
+        <span class="font-mono text-[#6E1E5B] whitespace-nowrap">100 分制</span>
+      </div>
+      {scores.map((s) => (
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-semibold text-[#433C54] whitespace-nowrap">{s.label}</span>
+            <span class="font-mono font-bold text-[#1A1625] whitespace-nowrap">{s.val}</span>
+          </div>
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#DAD4E3]">
+            <div class={`h-full rounded-full ${s.color}`} style={`width: ${s.val}%`} />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- 底部操作区 -->
+  <div class="border-t border-[#ECE8F1] bg-[#FAF8FC] px-5 py-3.5 space-y-2.5">
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <span class="text-[#69617D] whitespace-nowrap">专属优惠码：</span>
+      <div class="flex items-center gap-1.5">
+        <code class="rounded border border-[#E5C4DC] bg-[#F9EFF6] px-2 py-0.5 font-mono text-xs font-extrabold text-[#6E1E5B] whitespace-nowrap">
+          {p.promo_code}
+        </code>
+        <button
+          type="button"
+          data-copy-code={p.promo_code}
+          class="cursor-pointer rounded border border-[#DAD4E3] bg-white px-2 py-0.5 text-[11px] font-bold text-[#1A1625] whitespace-nowrap transition-colors hover:border-[#6E1E5B] hover:text-[#6E1E5B]"
+        >
+          复制
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <AffiliateLink
+        href={p.affiliate_url}
+        class="rounded-xl bg-[#0B7A75] px-3 py-2 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#085C58]"
+      >
+        直达官方主页 →
+      </AffiliateLink>
+      <a
+        href={`/reviews/${p.slug}/`}
+        class="inline-flex items-center justify-center rounded-xl border border-[#DAD4E3] bg-white px-3 py-2 text-xs font-bold text-[#1A1625] whitespace-nowrap transition-colors hover:border-[#6E1E5B] hover:text-[#6E1E5B]"
+      >
+        深度实测详情
+      </a>
+    </div>
+  </div>
+</article>

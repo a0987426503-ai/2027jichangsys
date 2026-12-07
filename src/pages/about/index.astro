@@ -1,0 +1,54 @@
+---
+import LabDisclosureBox from '../../components/LabDisclosureBox.astro';
+import NextStepNavigator from '../../components/NextStepNavigator.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import { getLabSummary } from '../../lib/lab-ranking.ts';
+import { siteConfig } from '../../lib/lab-store.ts';
+
+const summary = getLabSummary();
+---
+
+<LabShell
+  title={`关于 ${siteConfig.site_name}：专注 2027 稳定机场推荐与晚高峰实测验证`}
+  description={`了解 ${siteConfig.site_name} 的创立定位、2027 年实测基准与 Telegram ${siteConfig.telegram.handle} 勘误联系方式。`}
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '关于实验室' },
+  ]}
+>
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-3 border-t-4 border-t-[#6E1E5B]">
+    <span class="inline-flex rounded-full bg-[#F9EFF6] px-3 py-0.5 text-xs font-extrabold text-[#6E1E5B] whitespace-nowrap">
+      关于本站
+    </span>
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl">
+      关于 {siteConfig.site_name}：专注 2027 稳定机场推荐与晚高峰实测验证
+    </h1>
+    <p class="text-sm leading-relaxed text-[#433C54]">
+      {siteConfig.site_name}致力于在 2027 年为用户打造客观清晰、拒绝广告夸大的专线机场实测参考与选型实验室。
+    </p>
+  </header>
+
+  <section class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs space-y-4 text-sm leading-relaxed text-[#433C54]">
+    <p>
+      截至 2027 周期核验，本站已系统整理 <strong>{summary.totalBrands} 家</strong>主流服务商的公开资费结构、<strong>{summary.totalPlans} 档</strong>月付/年付/不限时方案、<strong>6 大专项维度榜单</strong>、<strong>8 大场景专题</strong>以及 <strong>24 篇纯干货实战文档</strong>，帮助不同宽带与预算背景的用户减少试错弯路。
+    </p>
+    <p>
+      全站坚持“以短周期月付先在本地晚高峰实测、确认稳健后再转月重置年包降本、高敏关键办公另配不限时备线容灾”的理性选型准则。如果您在使用过程发现某些套餐价格微调、节点升级或有宝贵实测经验希望交流，欢迎通过下方官方 Telegram 渠道直接联系我们。
+    </p>
+    <div class="pt-1">
+      <a
+        href={siteConfig.telegram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl bg-[#0B7A75] px-4 py-2.5 text-xs font-extrabold text-white whitespace-nowrap hover:bg-[#085C58]"
+      >
+        <span>Telegram 官方联络 {siteConfig.telegram.handle}</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </section>
+
+  <NextStepNavigator />
+  <LabDisclosureBox />
+</LabShell>

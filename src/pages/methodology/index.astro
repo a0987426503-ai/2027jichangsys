@@ -1,0 +1,81 @@
+---
+import LabDisclosureBox from '../../components/LabDisclosureBox.astro';
+import NextStepNavigator from '../../components/NextStepNavigator.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import { championEntry } from '../../lib/lab-ranking.ts';
+import { siteConfig } from '../../lib/lab-store.ts';
+---
+
+<LabShell
+  title="2027 机场推荐评分方法论：四维量化权重与三梯队分级准则"
+  description="完整公开 2027机场实验室的四维量化评估权重、可复现确定性排序算法以及第一/二/三梯队划分边界。"
+  canonicalPath="/methodology/"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '评分方法论' },
+  ]}
+>
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-3 border-t-4 border-t-[#6E1E5B]">
+    <span class="inline-flex rounded-full bg-[#F9EFF6] px-3 py-0.5 text-xs font-extrabold text-[#6E1E5B] whitespace-nowrap">
+      实验室评测标准
+    </span>
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl">
+      2027 机场推荐评分方法论：四维量化权重与三梯队分级准则
+    </h1>
+    <p class="text-sm leading-relaxed text-[#433C54]">
+      全站所有排行榜单均不依赖主观印象，而依据公开可查核的四项基础指标按固定权重进行百分制演算，以保证评测口径客观一致。
+    </p>
+  </header>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-[#DAD4E3] bg-white p-5 shadow-xs space-y-2 border-l-4 border-l-[#0B7A75]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-[#1A1625]">1. 物理专线路由架构（34%）</h2>
+        <span class="rounded bg-[#E8F6F5] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#085C58] whitespace-nowrap">权重 34%</span>
+      </div>
+      <p class="text-xs leading-relaxed text-[#433C54]">
+        考察跨境段是否采用封闭式 IEPL / IPLC 物理专线或配合多线 BGP 协同接入，直接决定晚高峰跨网抗丢包上限。
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-[#DAD4E3] bg-white p-5 shadow-xs space-y-2 border-l-4 border-l-[#6E1E5B]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-[#1A1625]">2. 现代协议栈兼容（26%）</h2>
+        <span class="rounded bg-[#F9EFF6] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#6E1E5B] whitespace-nowrap">权重 26%</span>
+      </div>
+      <p class="text-xs leading-relaxed text-[#433C54]">
+        评估对 VLESS 轻量协议、Trojan 高兼容协议及主流开源客户端内核的支持完备程度，兼顾能耗控制与复杂内网穿透。
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-[#DAD4E3] bg-white p-5 shadow-xs space-y-2 border-l-4 border-l-[#B56A0D]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-[#1A1625]">3. 跨年度持续运维（22%）</h2>
+        <span class="rounded bg-[#FEF6E9] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#965309] whitespace-nowrap">权重 22%</span>
+      </div>
+      <p class="text-xs leading-relaxed text-[#433C54]">
+        结合实际公开上线年份计算连续跨年运维周期，运营年限越长且持续平稳交付服务的品牌稳健分越高。
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-[#DAD4E3] bg-white p-5 shadow-xs space-y-2 border-l-4 border-l-[#1A1625]">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-[#1A1625]">4. 公开资费透明度（18%）</h2>
+        <span class="rounded bg-[#ECE8F1] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#1A1625] whitespace-nowrap">权重 18%</span>
+      </div>
+      <p class="text-xs leading-relaxed text-[#433C54]">
+        核对入门月付、年付月重置、不限时买断以及公开优惠码的透明展示情况，保障消费者买前算得清、买后无套路。
+      </p>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs space-y-3">
+    <h2 class="text-lg font-extrabold text-[#1A1625]">算例演示：#1 {championEntry.provider.name} 得分拆解</h2>
+    <p class="text-xs leading-relaxed text-[#433C54]">
+      以首位标杆 <a href={`/reviews/${championEntry.provider.slug}/`} class="font-bold text-[#6E1E5B] underline">{championEntry.provider.name}</a> 为例：IEPL 专线（{championEntry.scoreBreakdown.lineScore}分 × 34%）+ VLESS 协议（{championEntry.scoreBreakdown.protocolScore}分 × 26%）+ 2024 年持续运营（{championEntry.scoreBreakdown.longevityScore}分 × 22%）+ 公开月/年付及优惠码 {championEntry.provider.promo_code}（{championEntry.scoreBreakdown.transparencyScore}分 × 18%），加权核算最终综合得分稳居 {championEntry.scoreTotal} 分。
+    </p>
+  </section>
+
+  <NextStepNavigator />
+  <LabDisclosureBox />
+</LabShell>

@@ -1,0 +1,98 @@
+---
+import LabDisclosureBox from '../../components/LabDisclosureBox.astro';
+import NextStepNavigator from '../../components/NextStepNavigator.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import { countPureBodyHanzi } from '../../lib/lab-helpers.ts';
+import { deepGuides, practiceTutorials, siteConfig } from '../../lib/lab-store.ts';
+---
+
+<LabShell
+  title="2027 机场推荐与实测实验室指南：架构原理、验线流程与协议调优"
+  description="汇总 2027 机场测速选型方法论、IEPL/IPLC 物理专线架构解析、VLESS 与 Trojan 横评及六篇实战教程，助您高效验线避坑。"
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '测速与选型指南' },
+  ]}
+>
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-3 border-t-4 border-t-[#6E1E5B]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-full bg-[#F9EFF6] px-3 py-0.5 font-extrabold text-[#6E1E5B] whitespace-nowrap">
+        实操百科 · 测速与选型
+      </span>
+      <span class="rounded-full bg-[#E8F6F5] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#085C58] whitespace-nowrap">
+        12 篇纯干货深度指南
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl">
+      2027 机场推荐与实测实验室指南：架构原理、验线流程与协议调优
+    </h1>
+    <p class="text-sm leading-relaxed text-[#433C54]">
+      全篇幅专注技术底层原理解析与真实测速实战流程，帮助您在挑选 2027 稳定高速机场时具备独立判读能力。
+    </p>
+  </header>
+
+  <section class="space-y-4">
+    <h2 class="text-lg font-extrabold text-[#1A1625]">核心架构与选型方法论（6 篇）</h2>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {deepGuides.map((g) => (
+        <a
+          href={`/guides/${g.slug}/`}
+          class="group flex flex-col justify-between rounded-2xl border border-[#DAD4E3] bg-white p-5 shadow-xs space-y-3 transition-colors hover:border-[#6E1E5B]"
+        >
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="rounded bg-[#F9EFF6] px-2 py-0.5 font-bold text-[#6E1E5B] whitespace-nowrap">
+                {g.category}
+              </span>
+              <span class="font-mono text-[#69617D] whitespace-nowrap">
+                {countPureBodyHanzi(g)} 字
+              </span>
+            </div>
+            <h3 class="text-sm font-extrabold leading-snug text-[#1A1625] group-hover:text-[#6E1E5B]">
+              {g.title}
+            </h3>
+            <p class="text-xs leading-relaxed text-[#433C54]">{g.summary}</p>
+          </div>
+          <div class="border-t border-[#ECE8F1] pt-2.5 text-xs font-bold text-[#6E1E5B] whitespace-nowrap">
+            阅读正文 →
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-lg font-extrabold text-[#1A1625]">实验室实测与协同实战教程（6 篇）</h2>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {practiceTutorials.map((t) => (
+        <a
+          href={`/guides/${t.slug}/`}
+          class="group flex flex-col justify-between rounded-2xl border border-[#DAD4E3] bg-white p-5 shadow-xs space-y-3 transition-colors hover:border-[#0B7A75]"
+        >
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="rounded bg-[#E8F6F5] px-2 py-0.5 font-bold text-[#085C58] whitespace-nowrap">
+                {t.category}
+              </span>
+              <span class="font-mono text-[#69617D] whitespace-nowrap">
+                {countPureBodyHanzi(t)} 字
+              </span>
+            </div>
+            <h3 class="text-sm font-extrabold leading-snug text-[#1A1625] group-hover:text-[#085C58]">
+              {t.title}
+            </h3>
+            <p class="text-xs leading-relaxed text-[#433C54]">{t.summary}</p>
+          </div>
+          <div class="border-t border-[#ECE8F1] pt-2.5 text-xs font-bold text-[#085C58] whitespace-nowrap">
+            阅读教程 →
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <NextStepNavigator />
+  <LabDisclosureBox />
+</LabShell>

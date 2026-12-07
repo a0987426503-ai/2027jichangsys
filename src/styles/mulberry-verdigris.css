@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* 2027机场实验室 · 专属配色系统「珍珠银紫雾 × 深绛梅紫 × 孔雀青碧 × 焦糖琥珀」 */
+:root {
+  --sys-canvas: #f5f3f7;
+  --sys-surface: #ffffff;
+  --sys-band: #ece8f1;
+  --sys-dock: #faf8fc;
+  --sys-border: #dad4e3;
+  --sys-border-strong: #b9afc7;
+
+  --sys-ink: #1a1625;
+  --sys-ink-sub: #433c54;
+  --sys-ink-muted: #69617d;
+
+  /* 主色：深绛梅紫 Deep Mulberry */
+  --sys-mulberry: #6e1e5b;
+  --sys-mulberry-deep: #501342;
+  --sys-mulberry-soft: #f9eff6;
+  --sys-mulberry-line: #e5c4dc;
+
+  /* 强调色：孔雀青碧 Peacock Verdigris */
+  --sys-verdigris: #0b7a75;
+  --sys-verdigris-deep: #085c58;
+  --sys-verdigris-soft: #e8f6f5;
+  --sys-verdigris-line: #a9dfdc;
+
+  /* 辅助强调色：焦糖琥珀 Caramel Ochre */
+  --sys-ochre: #b56a0d;
+  --sys-ochre-deep: #965309;
+  --sys-ochre-soft: #fef6e9;
+  --sys-ochre-line: #f3d3a3;
+
+  /* 三梯队专属语义色调 */
+  --sys-tier1-bg: #e8f6f5;
+  --sys-tier1-fg: #085c58;
+  --sys-tier1-line: #a9dfdc;
+
+  --sys-tier2-bg: #f9eff6;
+  --sys-tier2-fg: #6e1e5b;
+  --sys-tier2-line: #e5c4dc;
+
+  --sys-tier3-bg: #fef6e9;
+  --sys-tier3-fg: #965309;
+  --sys-tier3-line: #f3d3a3;
+}
+
+@layer base {
+  html {
+    background-color: var(--sys-canvas);
+    color: var(--sys-ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI",
+      system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--sys-canvas);
+    color: var(--sys-ink);
+  }
+
+  ::selection {
+    background-color: #e5c4dc;
+    color: #501342;
+  }
+}
+
+.sys-dock-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b9afc7 transparent;
+}
+
+.sys-dock-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sys-dock-scroll::-webkit-scrollbar-thumb {
+  background-color: #b9afc7;
+  border-radius: 9999px;
+}
+
+.sys-lab-grid {
+  background-image: radial-gradient(#dad4e3 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* 客户端/排障正文与对比表格样式 */
+.sys-prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--sys-ink);
+  letter-spacing: -0.015em;
+  border-left: 4px solid var(--sys-mulberry);
+  padding-left: 0.75rem;
+}
+
+.sys-prose h3 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sys-mulberry);
+}
+
+.sys-prose p {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+  color: var(--sys-ink-sub);
+  line-height: 1.78;
+}
+
+.sys-prose ul,
+.sys-prose ol {
+  margin-top: 0.6rem;
+  margin-bottom: 0.85rem;
+  padding-left: 1.25rem;
+  color: var(--sys-ink-sub);
+}
+
+.sys-prose li {
+  margin-top: 0.35rem;
+  line-height: 1.72;
+}

@@ -1,0 +1,177 @@
+---
+import { countPureBodyHanzi } from '../lib/lab-helpers.ts';
+import type { IndexedArticleItem } from '../lib/lab-store.ts';
+import { siteConfig } from '../lib/lab-store.ts';
+import type { LabArticleDoc } from '../types/lab.ts';
+import LabDisclosureBox from './LabDisclosureBox.astro';
+import NextStepNavigator from './NextStepNavigator.astro';
+
+interface Props {
+  doc: LabArticleDoc;
+  sectionLabel: string;
+  sectionHref: string;
+  relatedItems: IndexedArticleItem[];
+}
+
+const { doc, sectionLabel, sectionHref, relatedItems } = Astro.props;
+const bodyHanzi = countPureBodyHanzi(doc);
+---
+
+<article class="space-y-7">
+  <!-- 文章顶部导读报头 -->
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-4 border-t-4 border-t-[#6E1E5B]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <a
+        href={sectionHref}
+        class="rounded-full border border-[#E5C4DC] bg-[#F9EFF6] px-3 py-0.5 font-extrabold text-[#6E1E5B] whitespace-nowrap hover:bg-[#6E1E5B] hover:text-white transition-colors"
+      >
+        {sectionLabel}
+      </a>
+      <span class="rounded-full border border-[#A9DFDC] bg-[#E8F6F5] px-2.5 py-0.5 font-bold text-[#085C58] whitespace-nowrap">
+        {doc.category}
+      </span>
+      <span class="rounded-full bg-[#ECE8F1] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#433C54] whitespace-nowrap">
+        {doc.updated_at}
+      </span>
+      <span class="rounded-full bg-[#FEF6E9] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#965309] whitespace-nowrap">
+        正文 {bodyHanzi} 字
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl leading-snug">
+      {doc.title}
+    </h1>
+
+    <p class="text-sm leading-relaxed text-[#433C54]">
+      {doc.summary}
+    </p>
+
+    <div class="rounded-xl border border-[#A9DFDC] bg-[#E8F6F5] p-4 text-xs sm:text-sm leading-relaxed text-[#085C58]">
+      <span class="mr-2 rounded bg-[#0B7A75] px-2 py-0.5 text-[11px] font-extrabold text-white whitespace-nowrap">
+        实验室核心结论
+      </span>
+      <span class="font-semibold">{doc.core_takeaway}</span>
+    </div>
+  </header>
+
+  <!-- 正文章节流 -->
+  <div class="sys-prose rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-6">
+    {doc.sections.map((sec, idx) => (
+      <section id={`sec-${idx + 1}`} class="scroll-mt-24 space-y-3">
+        <h2>{sec.heading}</h2>
+        {sec.paragraphs.map((para) => (
+          <p>{para}</p>
+        ))}
+        {sec.bullets && sec.bullets.length > 0 && (
+          <ul class="list-disc space-y-1.5 rounded-xl border border-[#ECE8F1] bg-[#FAF8FC] p-4 pl-7 text-sm">
+            {sec.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        )}
+        {sec.codeBlock && (
+          <div class="overflow-hidden rounded-xl border border-[#DAD4E3] bg-[#1A1625] text-xs text-[#F5F3F7]">
+            <div class="flex items-center justify-between border-b border-[#342C47] bg-[#262035] px-4 py-2 font-mono text-[11px] text-[#E5C4DC]">
+              <span class="whitespace-nowrap">{sec.codeBlock.label}</span>
+              <span class="whitespace-nowrap">配置片段示意</span>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono leading-relaxed">{sec.codeBlock.code}</pre>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <!-- 结构化对照/排障表 -->
+  <section id="sec-table" class="scroll-mt-24 rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg font-extrabold text-[#1A1625]">{doc.comparisonTable.caption}</h2>
+      <span class="rounded-full bg-[#F9EFF6] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#6E1E5B] whitespace-nowrap">
+        {doc.comparisonTable.rows.length} 组对照
+      </span>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-[#DAD4E3]">
+      <table class="w-full min-w-[680px] border-collapse text-left text-xs">
+        <thead class="bg-[#ECE8F1] text-[#1A1625]">
+          <tr>
+            {doc.comparisonTable.headers.map((h) => (
+              <th class="px-4 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#ECE8F1] text-[#433C54]">
+          {doc.comparisonTable.rows.map((row) => (
+            <tr class="hover:bg-[#FAF8FC]">
+              {row.map((cell, cIdx) => (
+                <td class={`px-4 py-3 leading-relaxed ${cIdx === 0 ? 'font-bold text-[#1A1625] whitespace-nowrap' : ''}`}>
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 常见问题 FAQ -->
+  <section id="sec-faq" class="scroll-mt-24 rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+    <div class="flex items-center justify-between border-b border-[#ECE8F1] pb-3">
+      <h2 class="text-lg font-extrabold text-[#1A1625]">实操常见疑问与排解</h2>
+      <a
+        href={siteConfig.telegram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-bold text-[#0B7A75] whitespace-nowrap hover:underline"
+      >
+        Telegram {siteConfig.telegram.handle} 交流 ↗
+      </a>
+    </div>
+    <div class="space-y-2.5">
+      {doc.faq.map((item, idx) => (
+        <details class="group rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-4" open={idx === 0}>
+          <summary class="flex cursor-pointer items-center justify-between gap-3 text-sm font-bold text-[#1A1625] select-none">
+            <span>{item.question}</span>
+            <span class="font-mono text-xs text-[#6E1E5B] whitespace-nowrap">+</span>
+          </summary>
+          <p class="mt-2.5 border-t border-[#ECE8F1] pt-2.5 text-xs leading-relaxed text-[#433C54]">
+            {item.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- 同类延展阅读 -->
+  {relatedItems.length > 0 && (
+    <section class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+      <div class="flex items-center justify-between border-b border-[#ECE8F1] pb-3">
+        <h2 class="text-base font-extrabold text-[#1A1625]">关联干货与实操延展</h2>
+        <a href={sectionHref} class="text-xs font-bold text-[#6E1E5B] whitespace-nowrap hover:underline">
+          查看本栏全部 →
+        </a>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {relatedItems.map((rel) => (
+          <a
+            href={rel.route}
+            class="group rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-4 transition-colors hover:border-[#6E1E5B] hover:bg-[#F9EFF6]"
+          >
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="rounded bg-[#ECE8F1] px-2 py-0.5 font-bold text-[#433C54] whitespace-nowrap">
+                {rel.groupLabel}
+              </span>
+              <span class="font-mono text-[#69617D] whitespace-nowrap">{rel.doc.category}</span>
+            </div>
+            <div class="mt-2 text-xs font-extrabold leading-snug text-[#1A1625] group-hover:text-[#6E1E5B]">
+              {rel.doc.title}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <NextStepNavigator />
+  <LabDisclosureBox />
+</article>

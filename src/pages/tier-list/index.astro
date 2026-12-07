@@ -1,0 +1,171 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import LabDisclosureBox from '../../components/LabDisclosureBox.astro';
+import NextStepNavigator from '../../components/NextStepNavigator.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import { formatUnitYuan, formatYuan } from '../../lib/lab-helpers.ts';
+import { evaluatedCatalog } from '../../lib/lab-ranking.ts';
+import { siteConfig } from '../../lib/lab-store.ts';
+import type { SectionAnchor } from '../../types/lab.ts';
+
+const tierOne = evaluatedCatalog.filter((e) => e.tierCode === 'tier_one');
+const tierTwo = evaluatedCatalog.filter((e) => e.tierCode === 'tier_two');
+const tierThree = evaluatedCatalog.filter((e) => e.tierCode === 'tier_three');
+
+const anchorLinks: SectionAnchor[] = [
+  { id: 'tier-one', label: '第一梯队' },
+  { id: 'tier-two', label: '第二梯队' },
+  { id: 'tier-three', label: '第三梯队' },
+];
+
+const tierGroups = [
+  {
+    id: 'tier-one',
+    name: '第一梯队 · 稳健专线主力优选',
+    subtitle: '综合实测位列前八的主力阵营，全面依托 IEPL / IPLC 跨境物理专线底座，月付与年付公开透明，适合主力高频日常办公与 AI 研发协同。',
+    borderAccent: 'border-l-[#0B7A75] border-[#A9DFDC]',
+    badgeCls: 'bg-[#0B7A75] text-white',
+    pillCls: 'bg-[#E8F6F5] text-[#085C58]',
+    items: tierOne,
+  },
+  {
+    id: 'tier-two',
+    name: '第二梯队 · 均衡场景成长推荐',
+    subtitle: '跨年度平稳运作，部分结合 BGP 多线出口优化、超大容量月付或永不过期不限时买断包，适合作为主备容灾与特定流量形态互补。',
+    borderAccent: 'border-l-[#6E1E5B] border-[#E5C4DC]',
+    badgeCls: 'bg-[#6E1E5B] text-white',
+    pillCls: 'bg-[#F9EFF6] text-[#6E1E5B]',
+    items: tierTwo,
+  },
+  {
+    id: 'tier-three',
+    name: '第三梯队 · 轻量试错与弹性核验',
+    subtitle: '2027 新近上线的轻量专线入口或官网实时动态发售方案，建议通过小额月付档位完成本地晚高峰验证后按需使用。',
+    borderAccent: 'border-l-[#B56A0D] border-[#F3D3A3]',
+    badgeCls: 'bg-[#B56A0D] text-white',
+    pillCls: 'bg-[#FEF6E9] text-[#965309]',
+    items: tierThree,
+  },
+];
+---
+
+<LabShell
+  title="2027 稳定机场推荐三梯队评级：第一梯队、第二梯队与第三梯队分级总览"
+  description="依据专线物理底座、跨年度持续运维年限、协议兼容性与价格透明度，将 20 家机场清晰划分为第一梯队、第二梯队与第三梯队。"
+  canonicalPath="/tier-list/"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '三梯队稳健评级' },
+  ]}
+  anchorLinks={anchorLinks}
+>
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-4 border-t-4 border-t-[#6E1E5B]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-full bg-[#F9EFF6] px-3 py-0.5 font-extrabold text-[#6E1E5B] whitespace-nowrap">
+        三梯队分级总览
+      </span>
+      <span class="rounded-full bg-[#E8F6F5] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#085C58] whitespace-nowrap">
+        第一梯队 {tierOne.length} 家 · 第二梯队 {tierTwo.length} 家 · 第三梯队 {tierThree.length} 家
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl">
+      2027 稳定机场推荐三梯队评级：第一梯队、第二梯队与第三梯队分组总览
+    </h1>
+    <p class="text-sm leading-relaxed text-[#433C54]">
+      梯队划分旨在帮您一眼识别“核心稳态主力”、“特色互补备选”与“轻量小额验线”三类截然不同的风险与性价比定位，避免盲目采购。
+    </p>
+
+    <div class="flex flex-wrap gap-2">
+      {tierGroups.map((g) => (
+        <a
+          href={`#${g.id}`}
+          class="rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] px-3.5 py-1.5 text-xs font-extrabold text-[#1A1625] whitespace-nowrap hover:border-[#6E1E5B] hover:text-[#6E1E5B]"
+        >
+          {g.name.split(' · ')[0]}（{g.items.length} 家）
+        </a>
+      ))}
+    </div>
+  </header>
+
+  {tierGroups.map((group) => (
+    <section
+      id={group.id}
+      class={`scroll-mt-24 rounded-2xl border border-l-8 bg-white p-5 sm:p-6 shadow-xs space-y-4 ${group.borderAccent}`}
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#ECE8F1] pb-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class={`rounded-full px-3 py-1 text-xs font-extrabold whitespace-nowrap ${group.badgeCls}`}>
+              {group.name}
+            </span>
+          </div>
+          <p class="text-xs leading-relaxed text-[#433C54]">{group.subtitle}</p>
+        </div>
+        <span class={`rounded-full px-3 py-1 font-mono text-xs font-extrabold whitespace-nowrap ${group.pillCls}`}>
+          共计 {group.items.length} 家
+        </span>
+      </div>
+
+      <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {group.items.map((item) => {
+          const p = item.provider;
+          return (
+            <article class="flex flex-col justify-between rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-4 space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="rounded bg-[#1A1625] px-2 py-0.5 font-mono text-[10px] font-extrabold text-white whitespace-nowrap">
+                      #{item.effectiveRank}
+                    </span>
+                    <a
+                      href={`/reviews/${p.slug}/`}
+                      class="truncate text-sm font-extrabold text-[#1A1625] whitespace-nowrap hover:text-[#6E1E5B]"
+                    >
+                      {p.name}
+                    </a>
+                  </div>
+                  <span class="font-mono text-xs font-extrabold text-[#085C58] whitespace-nowrap">
+                    {item.scoreTotal} 分
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span class={`rounded px-2 py-0.5 font-semibold whitespace-nowrap ${group.pillCls}`}>
+                    {item.lineLabel}
+                  </span>
+                  <span class="rounded bg-white border border-[#DAD4E3] px-2 py-0.5 font-mono text-[#433C54] whitespace-nowrap">
+                    {p.protocols_raw}
+                  </span>
+                  <span class="rounded bg-white border border-[#DAD4E3] px-2 py-0.5 font-mono text-[#69617D] whitespace-nowrap">
+                    {p.launched_year} 年
+                  </span>
+                </div>
+
+                <p class="text-[11px] leading-relaxed text-[#433C54]">{p.plans_summary}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 border-t border-[#ECE8F1] pt-3">
+                <div class="text-xs font-mono font-extrabold text-[#6E1E5B] whitespace-nowrap">
+                  {formatYuan(item.entryMonthlyPrice)}/月
+                  <span class="ml-1 text-[10px] font-normal text-[#69617D]">
+                    ({formatUnitYuan(item.bestMonthlyUnitCost)})
+                  </span>
+                </div>
+                <AffiliateLink
+                  href={p.affiliate_url}
+                  class="rounded-lg bg-[#6E1E5B] px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-[#501342]"
+                >
+                  官网 →
+                </AffiliateLink>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <NextStepNavigator />
+  <LabDisclosureBox />
+</LabShell>

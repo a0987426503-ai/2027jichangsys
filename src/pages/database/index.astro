@@ -1,0 +1,186 @@
+---
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import LabDisclosureBox from '../../components/LabDisclosureBox.astro';
+import NextStepNavigator from '../../components/NextStepNavigator.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import {
+  formatPlanCycleLabel,
+  formatPlanDataLabel,
+  formatUnitYuan,
+  formatYuan,
+} from '../../lib/lab-helpers.ts';
+import { evaluatedCatalog, getLabSummary } from '../../lib/lab-ranking.ts';
+import { siteConfig } from '../../lib/lab-store.ts';
+import type { SectionAnchor } from '../../types/lab.ts';
+
+const summary = getLabSummary();
+const allPlanRows = evaluatedCatalog.flatMap((entry) =>
+  entry.plans.map((pl) => {
+    const denom =
+      pl.period === 'year' && pl.data_period === 'monthly_reset' ? pl.data_gb * 12 : pl.data_gb;
+    const unitCost = denom > 0 ? pl.price / denom : null;
+    return { entry, pl, unitCost };
+  }),
+);
+
+const anchorLinks: SectionAnchor[] = [
+  { id: 'db-table', label: `${summary.totalPlans} 档套餐总表` },
+  { id: 'db-next', label: '选型直达' },
+];
+---
+
+<LabShell
+  title={`2027 机场推荐套餐资费与单 GB 成本精算：${summary.totalPlans} 档周期方案对比`}
+  description="横向梳理 2027 年全部主流机场公开月付、月重置年付与不限时买断流量包共 57 档资费明细与单 GB 折算成本。"
+  canonicalPath="/database/"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '套餐资费单价对比' },
+  ]}
+  anchorLinks={anchorLinks}
+>
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-4 border-t-4 border-t-[#B56A0D]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-full bg-[#FEF6E9] px-3 py-0.5 font-extrabold text-[#965309] whitespace-nowrap">
+        单 GB 精算实验室
+      </span>
+      <span class="rounded-full bg-[#F9EFF6] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#6E1E5B] whitespace-nowrap">
+        {summary.totalPlans} 档公开方案
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl">
+      2027 机场推荐套餐资费与单 GB 成本精算：{summary.totalPlans} 档周期方案全对比
+    </h1>
+    <p class="text-sm leading-relaxed text-[#433C54]">
+      按计费周期快速过滤按月订阅、月重置年付与永久有效不限时流量包，直观比对每档真实折算单价，杜绝盲目买贵或流量浪费。
+    </p>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="套餐计费类型过滤">
+      <button
+        type="button"
+        data-db-filter="all"
+        class="db-filter-btn cursor-pointer rounded-lg border border-[#6E1E5B] bg-[#6E1E5B] px-3 py-1.5 text-xs font-extrabold text-white whitespace-nowrap"
+      >
+        全部方案（{allPlanRows.length} 档）
+      </button>
+      <button
+        type="button"
+        data-db-filter="month"
+        class="db-filter-btn cursor-pointer rounded-lg border border-[#DAD4E3] bg-[#FAF8FC] px-3 py-1.5 text-xs font-bold text-[#433C54] whitespace-nowrap"
+      >
+        按月订阅
+      </button>
+      <button
+        type="button"
+        data-db-filter="year"
+        class="db-filter-btn cursor-pointer rounded-lg border border-[#DAD4E3] bg-[#FAF8FC] px-3 py-1.5 text-xs font-bold text-[#433C54] whitespace-nowrap"
+      >
+        年度长持方案
+      </button>
+      <button
+        type="button"
+        data-db-filter="one_time"
+        class="db-filter-btn cursor-pointer rounded-lg border border-[#DAD4E3] bg-[#FAF8FC] px-3 py-1.5 text-xs font-bold text-[#433C54] whitespace-nowrap"
+      >
+        不限时按量包
+      </button>
+    </div>
+  </header>
+
+  <section id="db-table" class="scroll-mt-24 rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs">
+    <div class="overflow-x-auto rounded-xl border border-[#DAD4E3]">
+      <table class="w-full min-w-[920px] border-collapse text-left text-xs">
+        <thead class="bg-[#ECE8F1] text-[#1A1625]">
+          <tr>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">排名与品牌</th>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">方案名称</th>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">计费类型</th>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">公开标价</th>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">配额规则</th>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">单 GB 折算</th>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">优惠码</th>
+            <th class="px-3.5 py-3 font-extrabold whitespace-nowrap border-b border-[#DAD4E3]">直达通道</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#ECE8F1] text-[#433C54]">
+          {allPlanRows.map(({ entry, pl, unitCost }) => {
+            const p = entry.provider;
+            return (
+              <tr data-db-row data-period={pl.period} class="bg-white hover:bg-[#FAF8FC]">
+                <td class="px-3.5 py-3 whitespace-nowrap">
+                  <span class="mr-1.5 font-mono text-[11px] font-bold text-[#69617D]">#{entry.effectiveRank}</span>
+                  <a href={`/reviews/${p.slug}/`} class="font-extrabold text-[#1A1625] hover:text-[#6E1E5B]">
+                    {p.name}
+                  </a>
+                </td>
+                <td class="px-3.5 py-3 font-semibold text-[#1A1625] whitespace-nowrap">{pl.name}</td>
+                <td class="px-3.5 py-3 whitespace-nowrap">
+                  <span class="rounded bg-[#FAF8FC] border border-[#DAD4E3] px-2 py-0.5 text-[11px] font-semibold">
+                    {formatPlanCycleLabel(pl)}
+                  </span>
+                </td>
+                <td class="px-3.5 py-3 font-mono font-extrabold text-[#6E1E5B] whitespace-nowrap">
+                  {formatYuan(pl.price)}
+                </td>
+                <td class="px-3.5 py-3 whitespace-nowrap">{formatPlanDataLabel(pl)}</td>
+                <td class="px-3.5 py-3 font-mono font-bold text-[#085C58] whitespace-nowrap">
+                  {formatUnitYuan(unitCost)}
+                </td>
+                <td class="px-3.5 py-3 whitespace-nowrap">
+                  {p.promo_code ? (
+                    <button
+                      type="button"
+                      data-copy-code={p.promo_code}
+                      class="cursor-pointer rounded border border-[#E5C4DC] bg-[#F9EFF6] px-2 py-0.5 font-mono text-[11px] font-bold text-[#6E1E5B]"
+                    >
+                      {p.promo_code}
+                    </button>
+                  ) : (
+                    <span class="text-[11px] text-[#69617D]">免码直购</span>
+                  )}
+                </td>
+                <td class="px-3.5 py-3 whitespace-nowrap">
+                  <AffiliateLink
+                    href={p.affiliate_url}
+                    class="rounded-lg bg-[#0B7A75] px-3 py-1 text-[11px] font-extrabold text-white hover:bg-[#085C58]"
+                  >
+                    官网 →
+                  </AffiliateLink>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="db-next" class="scroll-mt-24">
+    <NextStepNavigator />
+  </section>
+  <LabDisclosureBox />
+
+  <script is:inline>
+    (() => {
+      const btns = Array.from(document.querySelectorAll('.db-filter-btn'));
+      const rows = Array.from(document.querySelectorAll('[data-db-row]'));
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-db-filter') || 'all';
+          btns.forEach((b) => {
+            const active = b.getAttribute('data-db-filter') === f;
+            b.className = `db-filter-btn cursor-pointer rounded-lg border px-3 py-1.5 text-xs whitespace-nowrap ${
+              active
+                ? 'border-[#6E1E5B] bg-[#6E1E5B] font-extrabold text-white'
+                : 'border-[#DAD4E3] bg-[#FAF8FC] font-bold text-[#433C54]'
+            }`;
+          });
+          rows.forEach((r) => {
+            r.classList.toggle('hidden', f !== 'all' && r.getAttribute('data-period') !== f);
+          });
+        });
+      });
+    })();
+  </script>
+</LabShell>

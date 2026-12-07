@@ -1,0 +1,145 @@
+---
+import LabDisclosureBox from '../../components/LabDisclosureBox.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import { siteConfig } from '../../lib/lab-store.ts';
+---
+
+<LabShell
+  title="2027 机场推荐与实测实验室全站内容即时检索"
+  description="输入品牌名称、优惠码、专线类型或客户端关键字，即时检索全站 20 家机场评测、8 大专题与 24 篇纯干货文章。"
+  canonicalPath="/search/"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '站内检索' },
+  ]}
+>
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-4 border-t-4 border-t-[#6E1E5B]">
+    <span class="inline-flex rounded-full bg-[#F9EFF6] px-3 py-0.5 text-xs font-extrabold text-[#6E1E5B] whitespace-nowrap">
+      站内瞬时搜索
+    </span>
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl">
+      2027 机场推荐与实测实验室全站内容即时检索
+    </h1>
+
+    <div class="flex gap-2">
+      <label for="sys-search-input" class="sr-only">输入关键词</label>
+      <input
+        id="sys-search-input"
+        type="search"
+        placeholder="输入品牌（如 环球梯 / 极连云）、优惠码或客户端名称..."
+        class="flex-1 rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] px-4 py-2.5 text-sm text-[#1A1625] placeholder-[#69617D] focus:border-[#6E1E5B] focus:bg-white focus:outline-none"
+      />
+      <button
+        id="sys-search-clear"
+        type="button"
+        class="cursor-pointer rounded-xl border border-[#DAD4E3] bg-white px-4 py-2.5 text-xs font-bold text-[#433C54] whitespace-nowrap hover:border-[#6E1E5B] hover:text-[#6E1E5B]"
+      >
+        清空
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-[#69617D] whitespace-nowrap">快捷关键词：</span>
+      {['环球梯', 'IEPL', '不限时', 'VLESS', 'Clash', 'Shadowrocket', '晚高峰'].map((kw) => (
+        <button
+          type="button"
+          data-quick-kw={kw}
+          class="cursor-pointer rounded-lg border border-[#DAD4E3] bg-[#FAF8FC] px-2.5 py-1 text-[11px] font-bold text-[#433C54] whitespace-nowrap hover:border-[#6E1E5B] hover:text-[#6E1E5B]"
+        >
+          {kw}
+        </button>
+      ))}
+    </div>
+  </header>
+
+  <section class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+    <div id="sys-search-meta" class="text-xs font-bold text-[#69617D]">
+      正在加载全站索引...
+    </div>
+    <div id="sys-search-results" class="grid gap-3 md:grid-cols-2"></div>
+  </section>
+
+  <LabDisclosureBox />
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('sys-search-input');
+      const clearBtn = document.getElementById('sys-search-clear');
+      const metaEl = document.getElementById('sys-search-meta');
+      const resEl = document.getElementById('sys-search-results');
+      let indexData = [];
+
+      function escapeHtml(s) {
+        return String(s)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;');
+      }
+
+      function render(q) {
+        const kw = (q || '').trim().toLowerCase();
+        const filtered = kw
+          ? indexData.filter((item) =>
+              `${item.title} ${item.keywords} ${item.snippet} ${item.type}`.toLowerCase().includes(kw),
+            )
+          : indexData.slice(0, 18);
+
+        if (metaEl) {
+          metaEl.textContent = kw
+            ? `关键词「${q}」共匹配 ${filtered.length} 条相关内容`
+            : `已索引全站 ${indexData.length} 条内容，当前展示前 ${filtered.length} 条精选入口`;
+        }
+        if (!resEl) return;
+        if (filtered.length === 0) {
+          resEl.innerHTML =
+            '<div class="col-span-full rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-6 text-center text-xs text-[#69617D]">未找到匹配内容，请尝试更换品牌名、协议或客户端关键字。</div>';
+          return;
+        }
+        resEl.innerHTML = filtered
+          .map(
+            (item) => `
+            <a href="${escapeHtml(item.url)}" class="group rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-4 transition-colors hover:border-[#6E1E5B] hover:bg-[#F9EFF6]">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="rounded bg-[#ECE8F1] px-2 py-0.5 font-bold text-[#6E1E5B] whitespace-nowrap">${escapeHtml(item.type)}</span>
+                <span class="font-mono text-[#69617D] whitespace-nowrap">${escapeHtml(item.url)}</span>
+              </div>
+              <div class="mt-2 text-xs font-extrabold text-[#1A1625] group-hover:text-[#6E1E5B]">${escapeHtml(item.title)}</div>
+              <p class="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#69617D]">${escapeHtml(item.snippet)}</p>
+            </a>`,
+          )
+          .join('');
+      }
+
+      fetch('/search-index.json')
+        .then((r) => r.json())
+        .then((data) => {
+          indexData = Array.isArray(data) ? data : [];
+          const params = new URLSearchParams(window.location.search);
+          const initQ = params.get('q') || '';
+          if (input && 'value' in input) input.value = initQ;
+          render(initQ);
+        })
+        .catch(() => {
+          if (metaEl) metaEl.textContent = '索引载入失败，请刷新重试。';
+        });
+
+      if (input) {
+        input.addEventListener('input', () => render(input.value));
+      }
+      if (clearBtn && input) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          render('');
+        });
+      }
+      document.querySelectorAll('[data-quick-kw]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kw = btn.getAttribute('data-quick-kw') || '';
+          if (input && 'value' in input) input.value = kw;
+          render(kw);
+        });
+      });
+    })();
+  </script>
+</LabShell>

@@ -1,0 +1,51 @@
+---
+import { getPrimaryOrigin } from '../lib/apex-origin.ts';
+import { siteConfig } from '../lib/lab-store.ts';
+import type { BreadcrumbItem, JsonLdRecord } from '../types/lab.ts';
+
+interface Props {
+  pageUrl: string;
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: JsonLdRecord[];
+}
+
+const { pageUrl, breadcrumbs = [], schemas = [] } = Astro.props;
+const origin = getPrimaryOrigin().replace(/\/$/, '');
+
+const websiteSchema: JsonLdRecord = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.site_name,
+  url: `${origin}/`,
+  inLanguage: siteConfig.language,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${origin}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const breadcrumbSchema: JsonLdRecord | null =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.label,
+          item: b.href ? `${origin}${b.href}` : pageUrl,
+        })),
+      }
+    : null;
+
+const allSchemas: JsonLdRecord[] = [
+  websiteSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...schemas,
+];
+---
+
+{allSchemas.map((schemaObj) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schemaObj)} />
+))}

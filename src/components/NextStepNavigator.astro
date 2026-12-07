@@ -1,0 +1,112 @@
+---
+import { formatYuan } from '../lib/lab-helpers.ts';
+import { championEntry } from '../lib/lab-ranking.ts';
+import { siteConfig } from '../lib/lab-store.ts';
+import AffiliateLink from './AffiliateLink.astro';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  heading = '2027 稳定机场推荐延伸直达',
+  subheading = '进一步核查综合榜单、三梯队稳健评级、8 大场景专题或同档 1v1 横向评测',
+} = Astro.props;
+---
+
+<section class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-6 shadow-xs space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#ECE8F1] pb-4">
+    <div class="space-y-1">
+      <h2 class="text-base font-extrabold text-[#1A1625] sm:text-lg">{heading}</h2>
+      <p class="text-xs text-[#69617D]">{subheading}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <AffiliateLink
+        href={championEntry.provider.affiliate_url}
+        class="rounded-xl bg-[#6E1E5B] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#501342]"
+      >
+        直达 #1 {championEntry.provider.name}（{formatYuan(championEntry.entryMonthlyPrice)}/月起）→
+      </AffiliateLink>
+      <a
+        href={siteConfig.telegram.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-[#A9DFDC] bg-[#E8F6F5] px-3.5 py-2 text-xs font-bold text-[#085C58] whitespace-nowrap transition-colors hover:bg-[#0B7A75] hover:text-white"
+      >
+        Telegram {siteConfig.telegram.handle} ↗
+      </a>
+    </div>
+  </div>
+
+  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <a
+      href="/ranking/"
+      class="group rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-3.5 transition-colors hover:border-[#6E1E5B] hover:bg-[#F9EFF6]"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold text-[#1A1625] whitespace-nowrap group-hover:text-[#6E1E5B]">
+          2027 综合榜单
+        </span>
+        <span class="rounded bg-[#F9EFF6] px-2 py-0.5 font-mono text-[10px] font-bold text-[#6E1E5B] whitespace-nowrap">
+          6 维排行
+        </span>
+      </div>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-[#433C54]">
+        从综合实测、IEPL专线、便宜月付到不限时备用一次看全。
+      </p>
+    </a>
+
+    <a
+      href="/tier-list/"
+      class="group rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-3.5 transition-colors hover:border-[#0B7A75] hover:bg-[#E8F6F5]"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold text-[#1A1625] whitespace-nowrap group-hover:text-[#085C58]">
+          三梯队稳健评级
+        </span>
+        <span class="rounded bg-[#E8F6F5] px-2 py-0.5 font-mono text-[10px] font-bold text-[#085C58] whitespace-nowrap">
+          3 梯队
+        </span>
+      </div>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-[#433C54]">
+        第一/二/三梯队清晰定位，避开盲选风险直接对应预算。
+      </p>
+    </a>
+
+    <a
+      href="/compare/"
+      class="group rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-3.5 transition-colors hover:border-[#6E1E5B] hover:bg-[#F9EFF6]"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold text-[#1A1625] whitespace-nowrap group-hover:text-[#6E1E5B]">
+          同档 1v1 横评
+        </span>
+        <span class="rounded bg-[#FEF6E9] px-2 py-0.5 font-mono text-[10px] font-bold text-[#965309] whitespace-nowrap">
+          15 组
+        </span>
+      </div>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-[#433C54]">
+        主力 6 强同台精算对照，帮你快速拍板最终首选通道。
+      </p>
+    </a>
+
+    <a
+      href="/recommend/"
+      class="group rounded-xl border border-[#DAD4E3] bg-[#FAF8FC] p-3.5 transition-colors hover:border-[#0B7A75] hover:bg-[#E8F6F5]"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold text-[#1A1625] whitespace-nowrap group-hover:text-[#085C58]">
+          8 大用网场景专题
+        </span>
+        <span class="rounded bg-[#ECE8F1] px-2 py-0.5 font-mono text-[10px] font-bold text-[#433C54] whitespace-nowrap">
+          按需筛选
+        </span>
+      </div>
+      <p class="mt-1.5 text-[11px] leading-relaxed text-[#433C54]">
+        精准匹配便宜试线、年付降本、4K 大流量或老牌长稳需求。
+      </p>
+    </a>
+  </div>
+</section>

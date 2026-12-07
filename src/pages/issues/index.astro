@@ -1,0 +1,65 @@
+---
+import LabDisclosureBox from '../../components/LabDisclosureBox.astro';
+import NextStepNavigator from '../../components/NextStepNavigator.astro';
+import LabShell from '../../layouts/LabShell.astro';
+import { countPureBodyHanzi } from '../../lib/lab-helpers.ts';
+import { issueManuals, siteConfig } from '../../lib/lab-store.ts';
+---
+
+<LabShell
+  title="2027 机场连接与故障排雷指南：常见报错诊断与性能优化方案"
+  description="专注解决订阅拉取超时、节点为空、晚高峰降速、终端命令行不通、流量异常消耗与人机验证频发六大真实痛点。"
+  canonicalPath="/issues/"
+  breadcrumbs={[
+    { label: siteConfig.ui_meta.nav_home_label, href: '/' },
+    { label: '故障排雷指南' },
+  ]}
+>
+  <header class="rounded-2xl border border-[#DAD4E3] bg-white p-5 sm:p-7 shadow-xs space-y-3 border-t-4 border-t-[#B56A0D]">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="rounded-full bg-[#FEF6E9] px-3 py-0.5 font-extrabold text-[#965309] whitespace-nowrap">
+        故障排查百科
+      </span>
+      <span class="rounded-full bg-[#F9EFF6] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#6E1E5B] whitespace-nowrap">
+        6 大场景深度诊断
+      </span>
+    </div>
+
+    <h1 class="text-2xl font-extrabold tracking-tight text-[#1A1625] sm:text-3xl">
+      2027 机场连接与故障排雷指南：常见报错诊断与性能优化方案
+    </h1>
+    <p class="text-sm leading-relaxed text-[#433C54]">
+      遇到订阅更新失败、Git 命令超时或人机验证弹窗时，可直接对应下方症状查出诱因并快速恢复畅通。
+    </p>
+  </header>
+
+  <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {issueManuals.map((iss) => (
+      <a
+        href={`/issues/${iss.slug}/`}
+        class="group flex flex-col justify-between rounded-2xl border border-[#DAD4E3] bg-white p-5 shadow-xs space-y-3 transition-colors hover:border-[#B56A0D]"
+      >
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="rounded bg-[#FEF6E9] px-2 py-0.5 font-bold text-[#965309] whitespace-nowrap">
+              {iss.category}
+            </span>
+            <span class="font-mono text-[#69617D] whitespace-nowrap">
+              {countPureBodyHanzi(iss)} 字
+            </span>
+          </div>
+          <h2 class="text-sm font-extrabold leading-snug text-[#1A1625] group-hover:text-[#965309]">
+            {iss.title}
+          </h2>
+          <p class="text-xs leading-relaxed text-[#433C54]">{iss.summary}</p>
+        </div>
+        <div class="border-t border-[#ECE8F1] pt-2.5 text-xs font-bold text-[#965309] whitespace-nowrap">
+          查看排障方案 →
+        </div>
+      </a>
+    ))}
+  </section>
+
+  <NextStepNavigator />
+  <LabDisclosureBox />
+</LabShell>
