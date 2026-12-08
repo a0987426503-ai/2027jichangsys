@@ -32,7 +32,7 @@ export function getPrimaryOrigin(): string {
   if (fromEnv) return fromEnv;
   const fromJson =
     normalizeApexOrigin(siteJson.base_url) ?? normalizeApexOrigin(siteJson.domain);
-  return fromJson ?? 'https://2027jichangsys.top';
+  return fromJson ?? 'https://2027jichangsys.blog';
 }
 
 export function getPrimaryHost(): string {
